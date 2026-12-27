@@ -1,0 +1,19 @@
+name: ple-pareto-engineer
+model_api: google-cloud/gemini-4-neon
+install: >-
+  uv venv --python 3.12 /opt/harness/venv
+  && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
+serve: /opt/harness/venv/bin/python {src}/serve.py
+env:
+  REASONING_EFFORT: "dynamic"
+  MAX_FIX_ROUNDS: "2"
+  DIRECT_MCP_CHARS: "32000"
+  MAX_DIRECT_TOOLS: "96"
+  COST_BUDGET_USD: "0"
+  ENABLE_FAST_PATH: "true"
+  ENABLE_LEDGER: "true"
+  ENABLE_VERIFIER: "true"
+  ENABLE_DOMAIN_SKILLS: "true"
+  ENABLE_EFFORT_ROUTING: "true"
+  ENABLE_STALL_GUARD: "true"
+  ENABLE_OPTIMIZER_PASS: "true"
